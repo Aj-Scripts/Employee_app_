@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title><%= employee ? 'Update Employee' : 'Add Employee' %></title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.3s ease;
+    }
+    body {
+      background: #eef2f3;
+    }
+    .navbar {
+      background: linear-gradient(to right, #2563eb, #4facfe);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .navbar-brand, .nav-link {
+      color: white !important;
+      font-weight: 600;
+     padding: 8px 18px;
+     border-radius: 6px;
+    }
+    .navbar-nav .nav-link:hover {
+      background: #fff;
+      color: #2563eb !important;
+      transform: scale(1.05);
+    }
+    .form-container {
+      max-width: 600px;
+      margin: 60px auto;
+      padding: 35px;
+      background: white;
+      border-radius: 24px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+      animation: fadeIn 0.5s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+    .form-label {
+      font-weight: 600;
+    }
+    .form-control {
+      padding: 10px 14px;
+      border-radius: 12px;
+    }
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(to right, #2563eb, #4facfe);
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(to right, #1741a6, #3b82f6);
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(37,99,235,0.4);
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/basic">Employee App</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarNav" aria-controls="navbarNav"
+            aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link active" href="/basic">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="/basic/form">Add Employee</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="form-container">
+  <form method="POST" action="<%= employee ? '/basic/update/' + employee._id : '/basic/add' %>">
+    <h4 class="mb-4 text-center"><%= employee ? 'Update Employee' : 'Add New Employee' %></h4>
+
+    <div class="mb-3">
+      <label class="form-label" for="employeeName">Name</label>
+      <input type="text" class="form-control" id="employeeName" name="name" required value="<%= employee ? employee.name : '' %>">
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="employeeDesignation">Designation</label>
+      <input type="text" class="form-control" id="employeeDesignation" name="designation" required value="<%= employee ? employee.designation : '' %>">
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="employeeLocation">Location</label>
+      <input type="text" class="form-control" id="employeeLocation" name="location" required value="<%= employee ? employee.location : '' %>">
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="employeeSalary">Salary</label>
+      <input type="number" class="form-control" id="employeeSalary" name="salary" required value="<%= employee ? employee.salary : '' %>">
+    </div>
+    <button type="submit" class="btn btn-primary"><%= employee ? 'Update Employee' : 'Add Employee' %></button>
+  </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
